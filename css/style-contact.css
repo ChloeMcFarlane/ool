@@ -1,0 +1,368 @@
+/* ─────────────────────────────────────────────
+   LOCAL FONTS
+───────────────────────────────────────────── */
+@font-face {
+    font-family: 'Epilogue';
+    src: url('../OOL-Assets/Epilogue-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Epilogue';
+    src: url('../OOL-Assets/Epilogue-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cabin Condensed';
+    src: url('../OOL-Assets/CabinCondensed-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cabin Condensed';
+    src: url('../OOL-Assets/CabinCondensed-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+  }
+  
+  /* ─────────────────────────────────────────────
+     DESIGN TOKENS
+  ───────────────────────────────────────────── */
+  :root {
+    --coffee-bean:    #231b17;
+    --rich-mahogany:  #2b1208;
+    --dark-coffee:    #4d2e20;
+    --dark-walnut:    #653826;
+    --dusty-taupe:    #a89184;
+    --soft-linen:     #ebe9e2;
+    --soft-linen-var: #fafaf9;
+  
+    --nav-bg-solid:   rgba(35, 27, 23, 0.96);
+    --nav-border:     rgba(168, 145, 132, 0.18);
+    --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+   
+   /* ========================================
+      CONTACT LAYOUT
+      Two columns: left = heading + info, right = form
+      ======================================== */
+
+    .main{
+        background-color: var(--dark-coffee);
+    }
+   .contact-wrapper {
+        background-color: var(--dusty-taupe);
+        border: var(--dusty-taupe) 2px solid;
+        border-radius: 25px;
+       display: flex;
+       flex-direction: row;
+       align-items: flex-start;
+       gap: 6vw;
+       max-width: 1100px;
+       margin: 0 auto;
+       padding: 8vh 4vw 12vh;
+       animation: fadeInUp 0.7s ease-out both;
+   }
+   
+   /* ========================================
+      LEFT COLUMN
+      ======================================== */
+   .contact-left {
+       flex: 1;
+       display: flex;
+       flex-direction: column;
+       gap: 2rem;
+       padding-top: 0.5rem;
+   }
+   
+   .contact-heading {
+       font-family: "Epilogue", sans-serif;
+       font-size: clamp(40px, 6vw, 80px);
+       line-height: 1.05;
+       color: #3E2723;
+   }
+   .contact-heading em {
+       color: #eccaca;
+       font-style: italic;
+   }
+   
+   .contact-sub {
+       font-size: clamp(15px, 1.5vw, 18px);
+       color: #5a3d38;
+       line-height: 1.7;
+       max-width: 380px;
+   }
+   
+   /* Contact detail rows */
+   .contact-details {
+       display: flex;
+       flex-direction: column;
+       gap: 1.1rem;
+       margin-top: 0.5rem;
+   }
+   
+   .contact-detail-item {
+       display: flex;
+       align-items: center;
+       gap: 0.75rem;
+   }
+   .contact-detail-item svg {
+       width: 20px; height: 20px;
+       flex-shrink: 0;
+   }
+   .contact-detail-item a {
+       font-size: 15px;
+       color: #3E2723;
+       text-decoration: none;
+       position: relative;
+       padding-bottom: 1px;
+       transition: color 0.25s ease;
+   }
+   .contact-detail-item a::after {
+       content: '';
+       position: absolute;
+       left: 0; bottom: 0;
+       width: 100%; height: 1px;
+       background-color: #3E2723;
+       transform: scaleX(0);
+       transition: transform 280ms ease;
+   }
+   .contact-detail-item a:hover            { color: #7f1d1d; }
+   .contact-detail-item a:hover::after     { transform: scaleX(1); }
+   
+   /* ========================================
+      RIGHT COLUMN — FORM
+      ======================================== */
+   .contact-right {
+       flex: 1.1;
+       background-color: #f5f0e8;
+       border-radius: 12px;
+       padding: 2.5rem 2.5rem 2rem;
+       box-shadow: 0 4px 24px rgba(62,39,35,0.07);
+   }
+   
+   /* Field groups */
+   .field-group {
+       display: flex;
+       flex-direction: column;
+       gap: 6px;
+       margin-bottom: 1.4rem;
+   }
+   
+   .field-group label {
+       font-family: "Epilouge", sans-serif;
+       font-size: 13px;
+       font-weight: 700;
+       letter-spacing: 0.1em;
+       text-transform: uppercase;
+       color: #3E2723;
+   }
+   
+   .field-group input,
+   .field-group textarea {
+       font-family: "Epilogue", sans-serif;
+       font-size: 15px;
+       color: #3E2723;
+       background-color: #ECEAE2;
+       border: 2px solid rgba(62,39,35,0.2);
+       border-radius: 6px;
+       padding: 10px 14px;
+       width: 100%;
+       transition: border-color 0.25s ease, box-shadow 0.25s ease;
+       outline: none;
+       resize: none;
+   }
+   
+   .field-group textarea {
+       height: 140px;
+   }
+   
+   .field-group input:focus,
+   .field-group textarea:focus {
+       border-color: #3E2723;
+       box-shadow: 0 0 0 3px rgba(236, 202, 202, 0.4);
+   }
+   
+   /* Validation error state */
+   .field-group input.invalid,
+   .field-group textarea.invalid {
+       border-color: #7f1d1d;
+   }
+   
+   .field-error {
+       font-size: 12px;
+       color: #7f1d1d;
+       display: none;
+   }
+   .field-error.visible { display: block; }
+   
+   /* ========================================
+      FORM BANNERS (success / error)
+      ======================================== */
+   .form-banner {
+       display: none;
+       align-items: center;
+       gap: 10px;
+       padding: 12px 16px;
+       border-radius: 6px;
+       font-size: 14px;
+       font-weight: 500;
+       margin-bottom: 1.25rem;
+   }
+   .form-banner.visible { display: flex; }
+   .form-banner svg { width: 18px; height: 18px; flex-shrink: 0; }
+   
+   .form-success {
+       background-color: rgba(236, 202, 202, 0.35);
+       color: #3E2723;
+       border: 1px solid #eccaca;
+   }
+   .form-error {
+       background-color: rgba(127, 29, 29, 0.08);
+       color: #7f1d1d;
+       border: 1px solid rgba(127,29,29,0.25);
+   }
+   
+   /* ========================================
+      SUBMIT BUTTON
+      ======================================== */
+   .submit-btn {
+       width: 100%;
+       padding: 13px 24px;
+       background-color: #3E2723;
+       color: var(--soft-linen);
+       border: 2px solid #3E2723;
+       border-radius: 6px;
+       font-family: "Epilogue", sans-serif;
+       font-size: 15px;
+       font-weight: 600;
+       cursor: pointer;
+       transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+       position: relative;
+       overflow: hidden;
+   }
+   .submit-btn:hover:not(:disabled) {
+       background-color: var(--soft-linen);
+       color: #3E2723;
+       border-color: #3E2723;
+   }
+   .submit-btn:disabled {
+       opacity: 0.65;
+       cursor: not-allowed;
+   }
+   
+   /* Show/hide label vs sending text */
+   .btn-sending { display: none; }
+   .submit-btn.sending .btn-label  { display: none; }
+   .submit-btn.sending .btn-sending { display: inline; }
+   
+   /* ========================================
+      FOOTER — copied 1:1 from style-index.css
+      ======================================== */
+   footer {
+       background-color: #3E2723;
+       padding: 40px 20px 24px;
+       color: #eceae2;
+       text-align: center;
+   }
+   
+   .footer-wrapper {
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       gap: 16px;
+   }
+   
+   #socials-links {
+       display: flex;
+       justify-content: center;
+       gap: 40px;
+       padding: 10px 0;
+   }
+   
+   #socials-links li a {
+       color: #eceae2;
+       font-size: 17px;
+       text-decoration: none;
+       position: relative;
+       transition: color 0.25s ease;
+   }
+   #socials-links li a::after {
+       content: '';
+       position: absolute;
+       left: 0; bottom: -1px;
+       width: 100%; height: 2px;
+       background-color: #eceae2;
+       transform: scaleX(0);
+       transition: transform 280ms ease;
+   }
+   #socials-links li a:hover::after { transform: scaleX(1); }
+   
+   #footer-message {
+       font-family: "Xanh Mono", monospace;
+       font-size: clamp(36px, 7vw, 88px);
+       line-height: 1;
+       color: #eceae2;
+   }
+   
+   .footer-copy {
+       font-size: 13px;
+       color: rgba(236,234,226,0.45);
+       margin: 0;
+   }
+   
+   /* ========================================
+      RESPONSIVE — TABLET
+      ======================================== */
+   @media (max-width: 900px) {
+       .contact-wrapper { gap: 4vw; padding: 6vh 4vw 10vh; }
+   }
+   
+   /* ========================================
+      RESPONSIVE — MOBILE
+      ======================================== */
+@media (max-width: 680px) {
+
+     /* Nav */
+     .navbar { padding: 1rem; }
+     .nav-toggle { display: flex; }
+     .nav-menu {
+          position: fixed;
+          top: 72px; left: -100%;
+          width: 100%; 
+          max-width: 400px; /* Increased max-width */
+          height: 100vh;
+          background-color: #3E2723;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 2rem;
+          gap: 2rem;
+          transition: left 0.3s ease;
+          z-index: 1000;
+          box-shadow: 4px 0 16px rgba(0,0,0,0.25);
+          margin-left: 0;
+     }
+     .nav-menu.active  { left: 0; }
+     .nav-menu a       { font-size: 20px; } /* Increased font size */
+
+     /* Contact layout — stacked */
+     .contact-wrapper {
+          flex-direction: column;
+          padding: 5vh 5vw 10vh;
+          gap: 4rem; /* Increased gap */
+     }
+
+     .contact-right {
+          width: 100%;
+          padding: 2rem;
+     }
+
+     .contact-heading { font-size: clamp(40px, 12vw, 60px); } /* Increased font size */
+
+
+     #socials-links { gap: 30px; } /* Increased gap */
+     #footer-message { font-size: 45px; } /* Increased font size */
+}

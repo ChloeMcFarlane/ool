@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ŌOL — Contact</title>
+  <link rel="stylesheet" href="css/style-index.css"/>
+  <link rel="stylesheet" href="css/style-contact.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="brand" href="index.html">
+    <img src="OOL-Assets/OOL-LOGO.png" alt="OOL Logo">
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
+      <li><a href="index.html#hiring">Hiring</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="index.html#order" class="btn-order">Order Now</a>
+  </div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="contact-wrapper">
+
+    <!-- Left: heading + info -->
+    <div class="contact-left">
+      <h1 class="contact-heading">Get in<br><em>touch.</em></h1>
+      <p class="contact-sub">Whether you're a wholesale enquiry, collaboration, or just want to say hello — we'd love to hear from you.</p>
+      <div class="contact-details">
+        <div class="contact-detail-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href="mailto:info@oolcacao.com">info@oolcacao.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <a href="https://www.instagram.com/oolcacao" target="_blank">@oolcacao</a>
+        </div>
+        <div class="contact-detail-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <a href="https://maps.google.com/?q=178+Spring+Street+New+York+NY+10012" target="_blank">178 Spring St, New York NY 10012</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="contact-right">
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="field-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required/>
+          <span class="field-error" id="nameError">Please enter your name.</span>
+        </div>
+        <div class="field-group">
+          <label for="emailAddress">Email</label>
+          <input type="email" id="emailAddress" name="email" placeholder="your@email.com" autocomplete="email" required/>
+          <span class="field-error" id="emailError">Please enter a valid email address.</span>
+        </div>
+        <div class="field-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="text" placeholder="What's on your mind?" required></textarea>
+          <span class="field-error" id="messageError">Please write a message.</span>
+        </div>
+
+        <div class="form-banner form-success" id="formSuccess" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Message sent! We'll be in touch soon.
+        </div>
+        <div class="form-banner form-error" id="formError" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Something went wrong. Please try again or email us directly.
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="btn-label">Send Message</span>
+          <span class="btn-sending" aria-hidden="true">Sending…</span>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-page-links">
+    <a href="index.html#about">About Us</a>
+    <a href="index.html">Home</a>
+    <a href="index.html#menu">Menu</a>
+    <a href="index.html#order">Order Now</a>
+  </div>
+  <div class="footer-container-logo">
+    <a class="brand-footer" href="index.html">
+      <img src="OOL-Assets/OOL-LOGO.png" alt="OOL Logo">
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
