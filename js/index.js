@@ -9,10 +9,31 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('solid', window.scrollY > 40);
 });
 
+/* ─────────────────────────────────────────────
+   NAV TOGGLE — open / close
+───────────────────────────────────────────── */
+function closeMenu() {
+  toggle.classList.remove('active');
+  menu.classList.remove('open');
+  toggle.setAttribute('aria-expanded', false);
+}
+
 toggle.addEventListener('click', () => {
   const open = toggle.classList.toggle('active');
   menu.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', open);
+});
+
+/* Close when any nav link is tapped */
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+/* Close when tapping outside the menu */
+document.addEventListener('click', (e) => {
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !toggle.contains(e.target)) {
+    closeMenu();
+  }
 });
 
 /* ─────────────────────────────────────────────

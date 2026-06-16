@@ -621,7 +621,6 @@ main {
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
   width: 100%;
-  border: var(--soft-linen) .75px solid; 
 }
 
 .img-nav-btn {
@@ -630,7 +629,6 @@ main {
   overflow: hidden;
   text-decoration: none;
   cursor: pointer;
-  border: var(--soft-linen) .75px solid; 
 }
 
 .img-nav-btn img {
@@ -879,16 +877,20 @@ footer hr {
   
     .nav-links {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100dvh;
+      z-index: 99;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 40px;
-  
+
       background: var(--nav-bg-solid);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-  
+
       opacity: 0;
       pointer-events: none;
       transform: translateY(-8px);
